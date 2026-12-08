@@ -1,0 +1,37 @@
+KIKIBANI GOD 2026 — публикация на GitHub Pages и настройка Firebase
+
+## 1. GitHub Pages
+1. В репозитории hihi231123/kikibani открой Settings → Pages.
+2. В Build and deployment выбери Source: Deploy from a branch.
+3. Branch: main, Folder: /(root), нажми Save.
+4. Когда GitHub опубликует сайт, он будет доступен по адресу:
+   https://hihi231123.github.io/kikibani/
+
+Перед этим в корне репозитория должен лежать файл index.html.
+
+## 2. Firebase Authentication
+Firebase project: hihi23-86cc9.
+1. Открой Firebase Console → Authentication → Sign-in method.
+2. Включи Google и выбери support email проекта.
+3. В Authentication → Settings → Authorized domains добавь:
+   hihi231123.github.io
+
+## 3. Cloud Firestore
+1. Firebase Console → Firestore Database → Create database.
+2. Выбери production mode и регион, подходящий твоим пользователям (регион базы нельзя будет сменить после создания).
+3. Открой вкладку Rules.
+4. Скопируй весь файл firestore.rules из этого репозитория в редактор правил и нажми Publish.
+
+## 4. Проверка
+1. Открой https://hihi231123.github.io/kikibani/ в обычном Chrome/Safari.
+2. Войди через Google.
+3. Отправь тестовый голос.
+4. В Firebase → Firestore → Data должен появиться документ в коллекции votes.
+5. Проверь, что организаторский аккаунт может открыть «Итоги» и управлять состоянием голосования.
+
+## 5. Важно
+- Не создавай коллекции и документы вручную: Firestore создаст их при первом голосе/изменении состояния.
+- Не публикуй приватные ключи сервисных аккаунтов, пароли и токены.
+- Firebase web config в index.html — клиентская конфигурация, она не заменяет правила безопасности.
+- Один Google-аккаунт может иметь один документ votes/{uid}; пользователь может обновлять собственный голос, пока голосование открыто.
+- Правила Firestore — это не настройки GitHub. Их нужно отдельно опубликовать в Firebase Console.
